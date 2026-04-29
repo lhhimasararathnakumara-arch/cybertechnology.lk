@@ -1,0 +1,806 @@
+/*
+Theme Name: Cyber Modern
+Theme URI: http://cyber.lk
+Author: Antigravity
+Author URI: http://cyber.lk
+Description: A modern, glassmorphism-inspired dark aesthetic theme for Cyber.lk WooCommerce store.
+Version: 1.0
+Requires at least: 5.0
+Tested up to: 6.9
+WC requires at least: 3.0
+WC tested up to: 10.6
+License: GPLv2 or later
+Text Domain: cyber-modern
+*/
+
+:root {
+  --bg-color: #0f172a;
+  --text-color: #f8fafc;
+  --primary-color: #3b82f6;
+  --primary-glow: rgba(59, 130, 246, 0.5);
+  --secondary-color: #8b5cf6;
+  --glass-bg: rgba(30, 41, 59, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(59,130,246,0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(139,92,246,0.15) 0px, transparent 50%);
+    background-attachment: fixed;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: var(--secondary-color);
+}
+
+/* Header */
+.site-header {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 1.5rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.site-title {
+    margin: 0;
+    font-size: 1.8rem;
+    background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+}
+
+/* WooCommerce Overrides */
+.woocommerce ul.products,
+.woocommerce-page ul.products {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)) !important;
+    gap: 2rem !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+}
+
+.woocommerce ul.products::before,
+.woocommerce ul.products::after,
+.woocommerce-page ul.products::before,
+.woocommerce-page ul.products::after {
+    display: none !important;
+}
+
+.woocommerce ul.products li.product,
+.woocommerce-page ul.products li.product {
+    box-sizing: border-box !important;
+    float: none !important;
+    width: auto !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    backdrop-filter: blur(10px);
+    box-shadow: var(--glass-shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.woocommerce ul.products li.product:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.4), 0 0 15px var(--primary-glow);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.woocommerce ul.products li.product img {
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.woocommerce ul.products li.product .woocommerce-loop-product__title {
+    color: var(--text-color);
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.woocommerce ul.products li.product .price {
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.woocommerce a.button {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)) !important;
+    color: white !important;
+    border-radius: 8px !important;
+    padding: 10px 20px !important;
+    font-weight: 600 !important;
+    transition: opacity 0.3s ease, transform 0.2s ease !important;
+    border: none !important;
+    margin-top: auto !important;
+}
+
+.woocommerce a.button:hover {
+    opacity: 0.9 !important;
+    transform: scale(1.02) !important;
+}
+
+.woocommerce div.product p.price {
+    color: var(--primary-color);
+    font-size: 2rem;
+}
+
+.woocommerce-message, .woocommerce-info {
+    background: var(--glass-bg);
+    border-top-color: var(--primary-color);
+    color: var(--text-color);
+    backdrop-filter: blur(10px);
+}
+
+.site-content {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 0 2rem;
+}
+
+/* WooCommerce Page Title styles matching About Us */
+.woocommerce-products-header,
+.page-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    width: 100%;
+}
+
+.woocommerce-container h1,
+.woocommerce-container .page-title,
+.page-header .page-title,
+h1.woocommerce-products-header__title,
+.woocommerce-products-header .woocommerce-products-header__title {
+    background: linear-gradient(to right, var(--primary-color), var(--secondary-color)) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    font-weight: 800 !important;
+    font-size: 3.5rem !important;
+    text-align: center !important;
+    margin: 0 auto 2rem auto !important;
+    display: table !important;
+    width: auto !important;
+}
+
+/* Fix Single Product Name / Title Size */
+.woocommerce div.product .product_title {
+    font-size: 2.2rem !important;
+    text-align: left !important;
+    margin: 0 0 1.5rem 0 !important;
+    display: block !important;
+    width: 100% !important;
+    line-height: 1.3 !important;
+}
+
+/* Custom Page Layout Styles */
+.glass-panel {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 16px;
+    box-shadow: var(--glass-shadow);
+}
+
+.main-glass-pad {
+    padding: 3rem;
+}
+
+.section-spacing {
+    margin-bottom: 5rem;
+}
+
+.center-text {
+    text-align: center;
+}
+
+.glass-text-gradient {
+    background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+}
+
+/* Typography Enhancements */
+.page-title {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+.page-subtitle {
+    font-size: 1.2rem;
+    color: #cbd5e1;
+}
+
+/* Homepage Slider Section */
+.homepage-slider-section {
+    display: block;
+    width: 100%;
+    margin-bottom: 5rem;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+.swiper-container {
+    width: 100%;
+    height: 600px;
+}
+
+.premium-slide {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    text-align: center;
+}
+
+.slide-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(10, 15, 30, 0.7); /* Custom dark mood */
+    z-index: 1;
+}
+
+.slide-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    padding: 2rem;
+}
+
+.slide-title {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+    color: #ffffff;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.cyan-gradient {
+    color: #00e5ff;
+    text-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+}
+
+.slide-subtitle {
+    font-size: 1.25rem;
+    color: #e2e8f0;
+    margin-bottom: 2.5rem;
+    font-weight: 500;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+.cyan-btn {
+    background: linear-gradient(135deg, #00e5ff, #8b5cf6) !important;
+    border-radius: 30px !important;
+    padding: 12px 35px !important;
+    font-size: 1.1rem !important;
+    box-shadow: 0 10px 25px rgba(0, 229, 255, 0.3) !important;
+}
+
+/* Swiper Controls Navigation */
+.swiper-button-next, .swiper-button-prev {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.1);
+    width: 50px !important;
+    height: 50px !important;
+    border-radius: 50%;
+    backdrop-filter: blur(8px);
+}
+.swiper-button-next::after, .swiper-button-prev::after {
+    font-size: 1.2rem !important;
+    font-weight: bold;
+}
+
+.swiper-pagination-bullet {
+    background: #475569 !important;
+    opacity: 1 !important;
+    width: 12px !important;
+    height: 12px !important;
+}
+.swiper-pagination-bullet-active {
+    background: #00e5ff !important;
+    box-shadow: 0 0 10px #00e5ff;
+}
+
+@media (max-width: 768px) {
+    .slide-title {
+        font-size: 3rem;
+    }
+    .swiper-container {
+        height: 450px;
+    }
+}
+
+#hero-3d-canvas:active {
+    cursor: grabbing;
+}
+
+/* Team Grid */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.team-member {
+    padding: 2rem;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.team-member:hover {
+    transform: translateY(-5px);
+}
+
+.placeholder-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: var(--glass-border);
+    margin: 0 auto 1.5rem;
+    border: 2px solid var(--primary-color);
+}
+
+.member-name {
+    margin: 0 0 0.5rem;
+}
+.member-role {
+    color: var(--primary-color);
+    margin: 0;
+    font-weight: 600;
+}
+
+/* Contact Grid */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 3rem;
+}
+
+.contact-info, .contact-form-container {
+    padding: 2.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.glass-input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    color: var(--text-color);
+    font-family: inherit;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.glass-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 10px var(--primary-glow);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Buttons overriding/enhancing */
+.button, button[type="submit"] {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.3s ease, transform 0.2s ease;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.button:hover, button[type="submit"]:hover {
+    opacity: 0.9;
+    transform: scale(1.02);
+}
+
+/* Responsive Overrides */
+@media (max-width: 768px) {
+    .site-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+    .hero-section {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 2rem;
+    }
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Navigation Menu */
+.site-nav {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.nav-links li {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--text-color);
+    font-weight: 600;
+    font-size: 1.05rem;
+    padding: 0.5rem 0;
+    white-space: nowrap;
+}
+
+.nav-links a:hover,
+.nav-links .current-menu-item > a {
+    color: var(--primary-color);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links .current-menu-item > a::after {
+    width: 100%;
+}
+
+/* Custom Footer Styles VIP Glassmorphism */
+.custom-site-footer {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-top: 1px solid var(--glass-border);
+    color: #f8fafc;
+    margin-top: 5rem;
+    position: relative;
+    font-size: 0.95rem;
+    box-shadow: 0 -10px 40px rgba(0,0,0,0.3);
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 5rem 2rem 4rem;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 3rem;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-col {
+    align-items: flex-start;
+    text-align: left;
+}
+
+.footer-logo-placeholder {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 5px 15px var(--primary-glow);
+    color: white;
+}
+
+.footer-brand-title {
+    font-size: 1.4rem;
+    margin: 0 0 0.5rem;
+}
+
+.footer-brand-subtitle {
+    color: #94a3b8;
+    font-size: 0.95rem;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.footer-heading {
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    position: relative;
+    padding-bottom: 0.8rem;
+    display: flex;
+}
+
+.footer-heading::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+    border-radius: 3px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 1rem;
+}
+
+.footer-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.footer-links a:hover {
+    color: #ffffff;
+    transform: translateX(5px);
+    text-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+
+.footer-contact {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-contact li {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 1.2rem;
+    color: #cbd5e1;
+    line-height: 1.5;
+}
+
+.contact-icon {
+    color: var(--primary-color);
+    display: flex;
+    margin-top: 2px;
+}
+
+.footer-socials {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.social-btn {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    color: #f8fafc;
+    transition: all 0.3s ease;
+}
+
+.social-btn:hover {
+    transform: translateY(-5px);
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-color: transparent;
+    box-shadow: 0 10px 20px var(--primary-glow);
+}
+
+.footer-bottom {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 1.5rem 2rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.footer-bottom-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.fb-item {
+    color: #64748b;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.highlight-author {
+    color: #94a3b8;
+    background: rgba(255,255,255,0.05);
+    padding: 5px 15px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.scroll-top-btn {
+    position: absolute;
+    right: 40px;
+    top: -20px;
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.scroll-top-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 25px var(--primary-glow);
+}
+
+@media (max-width: 992px) {
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .brand-col {
+        align-items: center;
+        text-align: center;
+    }
+    .footer-heading {
+        justify-content: center;
+    }
+    .footer-heading::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .footer-contact li {
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        text-align: center;
+    }
+    .footer-socials {
+        justify-content: center;
+    }
+    .footer-bottom-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+    .scroll-top-btn {
+        right: 20px;
+        top: -15px;
+        width: 38px;
+        height: 38px;
+    }
+    }
+}
+
+/* WooCommerce Checkout Input Styles Fix for Glassmorphism */
+.wc-block-components-text-input input,
+.wc-block-components-text-input__input,
+.wc-block-components-combobox-control input,
+.wc-block-components-combobox-control,
+.wc-block-components-combobox,
+.wc-block-components-checkout-step input,
+.woocommerce form .form-row input.input-text, 
+.woocommerce form .form-row textarea,
+.select2-container--default .select2-selection--single {
+    background: rgba(15, 23, 42, 0.8) !important;
+    background-color: rgba(15, 23, 42, 0.8) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Make block labels visible on the dark background */
+.wc-block-components-text-input label,
+.wc-block-components-combobox-control label,
+.woocommerce form .form-row label {
+    background: transparent !important;
+    color: #cbd5e1 !important;
+    font-weight: 500;
+}
+
+/* Focus and active states for checkout inputs */
+.wc-block-components-text-input.is-active input,
+.wc-block-checkout .wc-block-components-text-input:focus-within input,
+.woocommerce form .form-row input.input-text:focus {
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 10px var(--primary-glow) !important;
+    background: rgba(15, 23, 42, 0.9) !important;
+}
+
+/* Fix for Select2 dropdown text */
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: var(--text-color) !important;
+}
